@@ -36,17 +36,13 @@ public partial class EnemyMovement : MonoBehaviour
 
     void Update()
     {
-        print("move coru" + moveAroundCoroutine);
-        print("attack coru" + attackCoroutine);
         if (hasSeenPlayer)
         {
-            print("SEEN PLAYER");
             CancelMovement();
             attackCoroutine ??= StartCoroutine(Attack());
         }
         else if (!hasSeenPlayer)
         {
-            print("NO PLAYER SEEN");
             moveAroundCoroutine ??= StartCoroutine(MoveAround());
             if (attackCoroutine is not null)
             {
