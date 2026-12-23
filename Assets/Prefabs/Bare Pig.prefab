@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2991995962862250087
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2062999909533558501}
+  m_Layer: 7
+  m_Name: Attack Point
+  m_TagString: Untagged
+  m_Icon: {fileID: 7148428337604731935, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2062999909533558501
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2991995962862250087}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.297, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7571609728040986258}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3587462638124816134
 GameObject:
   m_ObjectHideFlags: 0
@@ -128,6 +159,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c7aac305229a0c439e4274aa69b3f22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAnimation
+  enemyAttack: {fileID: 3828668911240917592}
 --- !u!1 &3669045616829649696
 GameObject:
   m_ObjectHideFlags: 0
@@ -172,6 +204,7 @@ GameObject:
   - component: {fileID: 5448928451147228825}
   - component: {fileID: 8943354418488688539}
   - component: {fileID: 1588191564221041958}
+  - component: {fileID: 3828668911240917592}
   m_Layer: 7
   m_Name: Bare Pig
   m_TagString: Untagged
@@ -194,6 +227,7 @@ Transform:
   m_Children:
   - {fileID: 6610057166479590996}
   - {fileID: 1408633115597465673}
+  - {fileID: 2062999909533558501}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!50 &4100727388167326303
@@ -275,7 +309,7 @@ MonoBehaviour:
   moveSpeed: 1
   enemyAnimation: {fileID: 8806194965136663666}
   raycastPoint: {fileID: 1408633115597465673}
-  raycastDistance: 1
+  raycastDistance: 0.6
 --- !u!114 &1588191564221041958
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -290,3 +324,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthManager
   health: 20
   attackAnimmations: {fileID: 8806194965136663666}
+--- !u!114 &3828668911240917592
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5760618272865814894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6c4bd17012f3254a8d6be3fbd0decdd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAttack
+  enemyAnimation: {fileID: 8806194965136663666}
+  attackPoint: {fileID: 2062999909533558501}
+  attackRadius: 0.44

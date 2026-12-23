@@ -7,6 +7,7 @@ public class EnemyAnimation : MonoBehaviour, IAttackAnimmations
     private static readonly int HitHash = Animator.StringToHash("Hit");
     private static readonly int IsMovingHash = Animator.StringToHash("isMoving");
 
+    [SerializeField] EnemyAttack enemyAttack;
     Animator animator;
 
     void Awake()
@@ -27,5 +28,10 @@ public class EnemyAnimation : MonoBehaviour, IAttackAnimmations
     public void SetAttackTrigger()
     {
         animator.SetTrigger(AttackHash);
+    }
+
+    public void OnAttack()
+    {
+        enemyAttack.OnAttack();
     }
 }

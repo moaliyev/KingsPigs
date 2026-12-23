@@ -119,6 +119,17 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!114 &80357733 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8806194965136663666, guid: d9c10a83e5a9d47489f1eff686a1c77f, type: 3}
+  m_PrefabInstance: {fileID: 8280256283968601138}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c7aac305229a0c439e4274aa69b3f22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAnimation
 --- !u!1 &280048877
 GameObject:
   m_ObjectHideFlags: 0
@@ -2700,6 +2711,26 @@ TilemapCollider2D:
   m_MaximumTileChangeCount: 1000
   m_ExtrusionFactor: 0
   m_UseDelaunayMesh: 0
+--- !u!1 &1697218137 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5760618272865814894, guid: d9c10a83e5a9d47489f1eff686a1c77f, type: 3}
+  m_PrefabInstance: {fileID: 8280256283968601138}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1697218143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1697218137}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6c4bd17012f3254a8d6be3fbd0decdd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAttack
+  enemyAnimation: {fileID: 80357733}
+  attackPoint: {fileID: 8280256283968601139}
+  attackRadius: 2
 --- !u!1001 &5199229557802346313
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2765,6 +2796,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2062999909533558501, guid: d9c10a83e5a9d47489f1eff686a1c77f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.297
+      objectReference: {fileID: 0}
+    - target: {fileID: 2991995962862250087, guid: d9c10a83e5a9d47489f1eff686a1c77f, type: 3}
+      propertyPath: m_Icon
+      value: 
+      objectReference: {fileID: 7148428337604731935, guid: 0000000000000000d000000000000000, type: 0}
     - target: {fileID: 5760618272865814894, guid: d9c10a83e5a9d47489f1eff686a1c77f, type: 3}
       propertyPath: m_Name
       value: Bare Pig
@@ -2812,8 +2851,16 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5760618272865814894, guid: d9c10a83e5a9d47489f1eff686a1c77f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1697218143}
   m_SourcePrefab: {fileID: 100100000, guid: d9c10a83e5a9d47489f1eff686a1c77f, type: 3}
+--- !u!4 &8280256283968601139 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2062999909533558501, guid: d9c10a83e5a9d47489f1eff686a1c77f, type: 3}
+  m_PrefabInstance: {fileID: 8280256283968601138}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

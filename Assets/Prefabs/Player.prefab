@@ -75,6 +75,7 @@ GameObject:
   - component: {fileID: 4914991737379700439}
   - component: {fileID: 7024083880621130523}
   - component: {fileID: 7553108266744939960}
+  - component: {fileID: 4711680346216641744}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -194,6 +195,20 @@ MonoBehaviour:
   playerAnimation: {fileID: 2339697066587812433}
   attackPoint: {fileID: 6125620703978917016}
   attackRadius: 0.57
+--- !u!114 &4711680346216641744
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5988718267707181362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c30cd969a5548e4b8f9e31883d9fc17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthManager
+  health: 100
+  attackAnimmations: {fileID: 2339697066587812433}
 --- !u!1 &6976385954381790602
 GameObject:
   m_ObjectHideFlags: 0
