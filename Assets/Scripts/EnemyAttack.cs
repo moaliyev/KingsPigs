@@ -19,7 +19,6 @@ public class EnemyAttack : MonoBehaviour
         var player = Physics2D.OverlapCircle(attackPoint.position, attackRadius, playerLayer);
         if (player != null && player.TryGetComponent<HealthManager>(out var playerHealth))
         {
-            print("HITT");
             playerHealth.GetHit(10);
         }
     }

@@ -1,9 +1,9 @@
 using System.Collections;
 using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
-
 [AutoStaticsCleanup]
 [RequireComponent(typeof(Rigidbody2D))]
+
 public partial class EnemyMovement : MonoBehaviour
 {
     private static WaitForSeconds _waitForSeconds1 = new(1);
@@ -13,7 +13,6 @@ public partial class EnemyMovement : MonoBehaviour
     [SerializeField] EnemyAnimation enemyAnimation;
     [SerializeField] Transform raycastPoint;
     [SerializeField] float raycastDistance;
-
     int direction = -1;
     LayerMask playerLayer;
     Rigidbody2D rigidbody2D;
@@ -97,6 +96,15 @@ public partial class EnemyMovement : MonoBehaviour
             rigidbody2D.linearVelocityX = 0;
             enemyAnimation.SetIsMoving(false);
             yield return _waitForSeconds4;
+        }
+    }
+
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Ground"))
+        {
+            CancelMovement();
+            moveAroundCoroutine ??= StartCoroutine(MoveAround());
         }
     }
 }
