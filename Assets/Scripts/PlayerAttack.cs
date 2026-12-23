@@ -1,5 +1,3 @@
-using System.Linq;
-using Unity.U2D.Physics.Assets;
 using UnityEngine;
 using UnityEngine.InputSystem;
 

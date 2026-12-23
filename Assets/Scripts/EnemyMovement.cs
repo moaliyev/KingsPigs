@@ -6,31 +6,100 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 public partial class EnemyMovement : MonoBehaviour
 {
+    private static WaitForSeconds _waitForSeconds1 = new(1);
     private static WaitForSeconds _waitForSeconds4 = new(4);
     private static WaitForSeconds _waitForSeconds2 = new(2);
     [SerializeField] float moveSpeed = 1;
     [SerializeField] EnemyAnimation enemyAnimation;
+    [SerializeField] Transform raycastPoint;
+    [SerializeField] float raycastDistance;
 
-    int direction = 1;
+    int direction = -1;
+    LayerMask playerLayer;
     Rigidbody2D rigidbody2D;
+    bool hasSeenPlayer;
+
+    Coroutine moveAroundCoroutine;
+    Coroutine attackCoroutine;
 
     void Start()
     {
         rigidbody2D = GetComponent<Rigidbody2D>();
-        StartCoroutine(MoveAround());
+        moveAroundCoroutine = StartCoroutine(MoveAround());
+        playerLayer = LayerMask.GetMask("Player");
+    }
+
+    void FixedUpdate()
+    {
+        CheckPlayer();
+    }
+
+    void Update()
+    {
+        print("move coru" + moveAroundCoroutine);
+        print("attack coru" + attackCoroutine);
+        if (hasSeenPlayer)
+        {
+            print("SEEN PLAYER");
+            CancelMovement();
+            attackCoroutine ??= StartCoroutine(Attack());
+        }
+        else if (!hasSeenPlayer)
+        {
+            print("NO PLAYER SEEN");
+            moveAroundCoroutine ??= StartCoroutine(MoveAround());
+            if (attackCoroutine is not null)
+            {
+                StopCoroutine(attackCoroutine);
+                attackCoroutine = null;
+            }
+        }
+    }
+
+    void CheckPlayer()
+    {
+        var hit = Physics2D.Raycast(raycastPoint.position, Vector3.right * direction, raycastDistance, playerLayer);
+        if (hit.collider != null && hit.collider.CompareTag("Player") && attackCoroutine == null)
+        {
+            hasSeenPlayer = true;
+        }
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        var hit = Physics2D.Raycast(raycastPoint.position, Vector3.right * direction, raycastDistance, playerLayer);
+        Gizmos.color = Color.blue;
+        Gizmos.DrawLine(raycastPoint.position, hit.point);
+    }
+
+    IEnumerator Attack()
+    {
+        yield return _waitForSeconds1;
+        enemyAnimation.SetAttackTrigger();
+        yield return _waitForSeconds1;
+        hasSeenPlayer = false;
+    }
+
+    void CancelMovement()
+    {
+        if (moveAroundCoroutine is not null)
+            StopCoroutine(moveAroundCoroutine);
+        moveAroundCoroutine = null;
+        rigidbody2D.linearVelocityX = 0;
+        enemyAnimation.SetIsMoving(false);
     }
 
     IEnumerator MoveAround()
     {
         while (true)
         {
+            direction = -direction;
             transform.localScale = new(direction, 1, 1);
             rigidbody2D.linearVelocityX = direction * moveSpeed;
             enemyAnimation.SetIsMoving(true);
             yield return _waitForSeconds2;
             rigidbody2D.linearVelocityX = 0;
             enemyAnimation.SetIsMoving(false);
-            direction = -direction;
             yield return _waitForSeconds4;
         }
     }
