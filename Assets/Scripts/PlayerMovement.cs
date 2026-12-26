@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Rigidbody2D))]
 
 [RequireComponent(typeof(Collider2D))]
+[RequireComponent(typeof(PlayerAttack))]
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] PlayerAnimation playerAnimation;
@@ -13,7 +14,7 @@ public class PlayerMovement : MonoBehaviour
     Rigidbody2D rigidbody2D;
     Collider2D collider2D;
     LayerMask groundLayer;
-
+    PlayerAttack playerAttack;
 
     void Start()
     {
@@ -21,6 +22,7 @@ public class PlayerMovement : MonoBehaviour
         jumpAction = InputSystem.actions.FindAction("Jump");
         rigidbody2D = GetComponent<Rigidbody2D>();
         collider2D = GetComponent<Collider2D>();
+        playerAttack = GetComponent<PlayerAttack>();
         groundLayer = LayerMask.GetMask("Ground");
     }
 
@@ -43,7 +45,7 @@ public class PlayerMovement : MonoBehaviour
 
     void OnJump()
     {
-        if (jumpAction.triggered && collider2D.IsTouchingLayers(groundLayer))
+        if (jumpAction.triggered && collider2D.IsTouchingLayers(groundLayer) && !playerAttack.isAttacking)
         {
             rigidbody2D.AddForceY(jumpForce);
             playerAnimation.SetJumpTrigger();

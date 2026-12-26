@@ -6534,10 +6534,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cannon Pig
       objectReference: {fileID: 0}
-    - target: {fileID: 5903003549324393671, guid: f0c342e90cf96654f99b0f4e024785b1, type: 3}
-      propertyPath: m_LocalScale.x
-      value: -1
-      objectReference: {fileID: 0}
     - target: {fileID: 7549403456513391901, guid: f0c342e90cf96654f99b0f4e024785b1, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.2

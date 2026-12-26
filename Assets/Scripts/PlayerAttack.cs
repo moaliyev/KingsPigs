@@ -7,7 +7,7 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] Transform attackPoint;
     [SerializeField] float attackRadius;
     [SerializeField] int damage = 10;
-    bool isAttacking;
+    [HideInInspector] public bool isAttacking;
 
     LayerMask enemyLayer;
     InputAction attackAction;
