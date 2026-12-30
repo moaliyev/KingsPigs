@@ -1,0 +1,79 @@
+name: Build and deploy to itch.io
+
+# Required setup (Settings > Secrets and variables > Actions):
+#   Secrets:   UNITY_LICENSE, UNITY_EMAIL, UNITY_PASSWORD, BUTLER_API_KEY
+#   Variables: ITCH_TARGET, e.g. your-itch-username/your-game:html5
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # adds a "Run workflow" button
+
+# Let a running build finish: killing it could skip returning the Unity license.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      # Fail in seconds, not after a full build, if something isn't configured
+      - name: Check configuration
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+          ITCH_TARGET: ${{ vars.ITCH_TARGET }}
+        run: |
+          missing=0
+          for name in UNITY_LICENSE UNITY_EMAIL UNITY_PASSWORD BUTLER_API_KEY ITCH_TARGET; do
+            if [ -z "${!name}" ]; then
+              echo "::error::$name is not set (Settings > Secrets and variables > Actions)"
+              missing=1
+            fi
+          done
+          exit "$missing"
+
+      # The Unity WebGL image is about 8 GB compressed, and much larger unpacked
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
+          df -h /
+
+      - uses: actions/checkout@v7
+        with:
+          lfs: true
+
+      # Reuses imported assets so later builds are faster
+      - uses: actions/cache@v6
+        with:
+          path: Library
+          key: Library-WebGL-${{ github.sha }}
+          restore-keys: Library-WebGL-
+
+      # Unity version is read from ProjectSettings/ProjectVersion.txt
+      - uses: game-ci/unity-builder@v6
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: WebGL
+
+      - name: Push to itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+          ITCH_TARGET: ${{ vars.ITCH_TARGET }}
+        run: |
+          index=$(find build -name index.html -print -quit)
+          test -n "$index" || { echo "No index.html found in build/"; exit 1; }
+          curl -fL --retry 3 -o "$RUNNER_TEMP/butler.zip" https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q "$RUNNER_TEMP/butler.zip" -d "$RUNNER_TEMP/butler"
+          chmod +x "$RUNNER_TEMP/butler/butler"
+          "$RUNNER_TEMP/butler/butler" push "$(dirname "$index")" "$ITCH_TARGET" --userversion "${{ github.run_number }}"
