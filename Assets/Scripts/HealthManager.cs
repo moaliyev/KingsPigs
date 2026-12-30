@@ -4,6 +4,7 @@ public class HealthManager : MonoBehaviour
 {
     [SerializeField] int health = 50;
     [SerializeField] Object attackAnimmations;
+    [SerializeField] AudioClip deathAudio;
     IAttackAnimmations _attackAnimmations;
 
     void Awake()
@@ -23,6 +24,7 @@ public class HealthManager : MonoBehaviour
 
     private void Die()
     {
+        if (deathAudio != null) AudioManager.Instance.PlaySfx(deathAudio);
         Destroy(gameObject);
     }
 

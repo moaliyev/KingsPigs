@@ -195,6 +195,9 @@ MonoBehaviour:
   playerAnimation: {fileID: 2339697066587812433}
   attackPoint: {fileID: 6125620703978917016}
   attackRadius: 0.57
+  damage: 10
+  attackSFX: {fileID: 8300000, guid: 66622f2a50147e54c872b586e97a4cc5, type: 3}
+  isAttacking: 0
 --- !u!114 &4711680346216641744
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -209,6 +212,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthManager
   health: 100
   attackAnimmations: {fileID: 2339697066587812433}
+  deathAudio: {fileID: 0}
 --- !u!1 &6976385954381790602
 GameObject:
   m_ObjectHideFlags: 0

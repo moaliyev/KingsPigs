@@ -7,6 +7,7 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] Transform attackPoint;
     [SerializeField] float attackRadius;
     [SerializeField] int damage = 10;
+    [SerializeField] AudioClip attackSFX;
     [HideInInspector] public bool isAttacking;
 
     LayerMask enemyLayer;
@@ -41,6 +42,7 @@ public class PlayerAttack : MonoBehaviour
                 enemyHealth.GetHit(damage);
             }
         }
+        AudioManager.Instance.PlaySfx(attackSFX);
     }
 
     public void OnAttackStart()
