@@ -6,6 +6,8 @@ using UnityEngine;
 
 public partial class EnemyMovement : MonoBehaviour
 {
+    private static readonly int AlertHash = Animator.StringToHash("Alert");
+    private static WaitForSeconds _waitForSeconds0_5 = new(0.5f);
     private static WaitForSeconds _waitForSeconds1 = new(1);
     private static WaitForSeconds _waitForSeconds4 = new(4);
     private static WaitForSeconds _waitForSeconds2 = new(2);
@@ -13,6 +15,7 @@ public partial class EnemyMovement : MonoBehaviour
     [SerializeField] EnemyAnimation enemyAnimation;
     [SerializeField] Transform raycastPoint;
     [SerializeField] float raycastDistance;
+    [SerializeField] Animator alertAnimator;
     int direction = -1;
     LayerMask playerLayer;
     Rigidbody2D rigidbody2D;
@@ -38,10 +41,12 @@ public partial class EnemyMovement : MonoBehaviour
         if (hasSeenPlayer)
         {
             CancelMovement();
+            alertAnimator.SetBool(AlertHash, true);
             attackCoroutine ??= StartCoroutine(Attack());
         }
         else if (!hasSeenPlayer)
         {
+            alertAnimator.SetBool(AlertHash, false);
             moveAroundCoroutine ??= StartCoroutine(MoveAround());
             if (attackCoroutine is not null)
             {
@@ -71,7 +76,7 @@ public partial class EnemyMovement : MonoBehaviour
     {
         yield return _waitForSeconds1;
         enemyAnimation.SetAttackTrigger();
-        yield return _waitForSeconds1;
+        yield return _waitForSeconds0_5;
         hasSeenPlayer = false;
     }
 
