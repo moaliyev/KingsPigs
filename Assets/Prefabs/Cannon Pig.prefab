@@ -479,6 +479,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c30cd969a5548e4b8f9e31883d9fc17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthManager
-  health: 20
+  health: 3
   attackAnimmations: {fileID: 7348607063779242280}
   deathAudio: {fileID: 8300000, guid: 5bb7d679e51297247871534a15f7e570, type: 3}

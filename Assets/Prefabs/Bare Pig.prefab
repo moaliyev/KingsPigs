@@ -453,7 +453,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c30cd969a5548e4b8f9e31883d9fc17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthManager
-  health: 20
+  health: 2
   attackAnimmations: {fileID: 8806194965136663666}
   deathAudio: {fileID: 8300000, guid: 5bb7d679e51297247871534a15f7e570, type: 3}
 --- !u!114 &3828668911240917592
@@ -471,6 +471,7 @@ MonoBehaviour:
   enemyAnimation: {fileID: 8806194965136663666}
   attackPoint: {fileID: 2062999909533558501}
   attackRadius: 0.44
+  attackDamage: 1
 --- !u!61 &5137213328367862720
 BoxCollider2D:
   m_ObjectHideFlags: 0

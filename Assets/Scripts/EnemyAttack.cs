@@ -6,6 +6,7 @@ public class EnemyAttack : MonoBehaviour
     [SerializeField] EnemyAnimation enemyAnimation;
     [SerializeField] Transform attackPoint;
     [SerializeField] float attackRadius;
+    [SerializeField] int attackDamage;
 
     LayerMask playerLayer;
 
@@ -19,7 +20,7 @@ public class EnemyAttack : MonoBehaviour
         var player = Physics2D.OverlapCircle(attackPoint.position, attackRadius, playerLayer);
         if (player != null && player.TryGetComponent<HealthManager>(out var playerHealth))
         {
-            playerHealth.GetHit(10);
+            playerHealth.GetHit(attackDamage);
         }
     }
 

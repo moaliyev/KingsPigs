@@ -6,6 +6,7 @@ public class CannonBallController : MonoBehaviour
     [SerializeField] float moveSpeed;
     [SerializeField] float rotationSpeed;
     [SerializeField] float lifetime;
+    [SerializeField] int damage;
     Rigidbody2D rigidbody2D;
 
     void Awake()
@@ -24,7 +25,7 @@ public class CannonBallController : MonoBehaviour
     {
         if (collision.CompareTag("Player") && collision.TryGetComponent<HealthManager>(out var healthManager))
         {
-            healthManager.GetHit(20);
+            healthManager.GetHit(damage);
             Destroy(gameObject);
         }
     }

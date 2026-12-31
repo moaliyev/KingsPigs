@@ -5,6 +5,7 @@ public class HealthManager : MonoBehaviour
     [SerializeField] int health = 50;
     [SerializeField] Object attackAnimmations;
     [SerializeField] AudioClip deathAudio;
+    [SerializeField] HealthUIManager healthUIManager;
     IAttackAnimmations _attackAnimmations;
 
     void Awake()
@@ -15,6 +16,7 @@ public class HealthManager : MonoBehaviour
     public void GetHit(int damage)
     {
         health -= damage;
+        if (healthUIManager != null) healthUIManager.RemoveHeart(damage);
         if (health <= 0) Die();
         else
         {

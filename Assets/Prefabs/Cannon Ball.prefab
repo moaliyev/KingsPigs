@@ -205,3 +205,4 @@ MonoBehaviour:
   moveSpeed: 4
   rotationSpeed: 720
   lifetime: 4
+  damage: 2
